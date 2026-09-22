@@ -204,6 +204,9 @@ fetchPointcloud(HOME_POINTCLOUD)
     console.warn('[pointcloud]', err.message);
     console.warn('Regenerate with: python tools/precompute_pointcloud.py --output assets/home_pointcloud.bin');
     animate(0);
+  })
+  .finally(() => {
+    window.dispatchEvent(new Event('scene-ready'));
   });
 
 // ── Public API ────────────────────────────────────────────────────────────────

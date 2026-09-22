@@ -31,9 +31,12 @@ export const skillCategories = [
     // No level bars — skill names only, rendered as tag cloud
     tags: [
       'ROS 1 / ROS 2',
+      'Robotics Systems Integration',
       'Path Planning',
       'Motion Control',
       'Autonomous Navigation',
+      'PLC / Modbus Integration',
+      'CE Safety Compliance',
     ],
   },
   {
@@ -92,6 +95,8 @@ export const skillCategories = [
     tags: [
       'Research-to-production mindset',
       'Cross-domain synthesis',
+      'Project Management',
+      'Client & Vendor Relations',
       'Communication',
       'Curiosity-driven learning',
     ],

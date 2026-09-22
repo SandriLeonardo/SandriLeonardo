@@ -25,6 +25,40 @@ html, body {
   color: var(--text);
 }
 
+/* ── Loading screen ─────────────────────────────────────────────────────── */
+/* Masks the initial layout pass so the crown dots never flash at their
+   unpositioned (0,0) spot before nav.js measures the viewport and places
+   them — visible on a cold cache, when the three.js module graph takes a
+   moment to resolve. Faded out once the scene + dots are ready. */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  transition: opacity 0.5s ease;
+}
+
+#loading-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 4px solid var(--dot-dim);
+  border-top-color: var(--dot-hover);
+  animation: loading-spin 0.9s linear infinite;
+}
+
+@keyframes loading-spin {
+  to { transform: rotate(360deg); }
+}
+
 /* ── Three.js canvas ───────────────────────────────────────────────────── */
 #scene {
   position: fixed;
@@ -45,6 +79,10 @@ html, body {
 
 .crown-dot {
   position: absolute;
+  /* Fallback position before nav.js runs its first layout pass — keeps the
+     dots centred (behind the loading screen) instead of stacked at (0,0). */
+  top:  50%;
+  left: 50%;
   width:  var(--dot-size);
   height: var(--dot-size);
   border-radius: 50%;
@@ -60,6 +98,20 @@ html, body {
   pointer-events: all;
   transform: translate(-50%, -50%);  /* center on calculated position */
 
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    opacity var(--transition),
+    width var(--transition),
+    height var(--transition),
+    border-radius var(--transition),
+    font-size var(--transition);
+}
+
+/* top/left only animate once dots have been placed at least once — avoids
+   an initial "fly in from center" transition on the very first layout. */
+.crown-dot.positioned {
   transition:
     background var(--transition),
     border-color var(--transition),

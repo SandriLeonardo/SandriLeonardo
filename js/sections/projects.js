@@ -131,10 +131,20 @@ function openModal(project) {
       ${project.summary.map(s => `<li>${s}</li>`).join('')}
     </ul>
 
-    ${project.repo
-      ? `<a class="modal-repo" href="${project.repo}" target="_blank" rel="noopener">View on GitHub →</a>`
-      : `<span class="modal-repo muted">Repository not yet public</span>`
-    }
+    <div class="modal-links">
+      ${project.repo
+        ? `<a class="modal-repo" href="${project.repo}" target="_blank" rel="noopener">View on GitHub →</a>`
+        : ''
+      }
+      ${project.link
+        ? `<a class="modal-repo" href="${project.link.url}" target="_blank" rel="noopener">${project.link.label}</a>`
+        : ''
+      }
+      ${!project.repo && !project.link
+        ? `<span class="modal-repo muted">Repository not yet public</span>`
+        : ''
+      }
+    </div>
   `;
 
   overlay.classList.add('open');

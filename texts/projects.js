@@ -5,6 +5,21 @@
 
 export const projects = [
   {
+    id:      'orlandelli',
+    title:   'Collaborative Robot Line for High-Efficiency Greenhouses',
+    date:    'Jun 2026 – Present',
+    org:     'Organizzazione Orlandelli srl, Mantova',
+    filters: ['robotics', 'agriculture'],
+    tags:    ['Systems Integration', 'Project Management', 'PLC / Modbus', 'CE Compliance', 'Automation', 'Precision Agriculture'],
+    summary: [
+      "Robotics systems integrator (P.IVA, contractor) driving the company's entry into the robotics market: market research, supplier sourcing, client contact, and early quoting.",
+      'Setting up the test environment for the commercial collaborative robot the company sells, ahead of on-site deployment.',
+      "Acting as the integrator who will implement the robot on clients' production lines — designing the lines and selecting components to deliver fully automated transplant systems for nurseries and growers in the horticultural/floricultural sector, end to end.",
+    ],
+    repo: null,
+    link: { url: 'https://www.orlandelli.it/it-it/robot-collaborativo-per-serre-ad-alta-efficienza.aspx', label: 'Product page →' },
+  },
+  {
     id:      'fieldrobotics',
     title:   'Autonomous Grapevine Pruning System',
     date:    'Nov 2025 – Feb 2026',

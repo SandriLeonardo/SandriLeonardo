@@ -74,6 +74,25 @@ function placeCrownDots() {
 placeCrownDots();
 window.addEventListener('resize', placeCrownDots);
 
+// Enable the top/left CSS transition only after the first placement, so
+// dots don't visibly fly in from their fallback centred position.
+requestAnimationFrame(() => {
+  dots.forEach((dot) => dot.classList.add('positioned'));
+});
+
+// ── Loading screen ────────────────────────────────────────────────────────────
+// Hide once the pointcloud scene has signalled readiness (dots are already
+// placed by this point, since nav.js only runs after main.js's module graph,
+// including the three.js import, has fully resolved). A timeout guards
+// against a stuck/failed fetch so the site never hides behind the screen.
+
+function hideLoadingScreen() {
+  document.getElementById('loading-screen')?.classList.add('hidden');
+}
+
+window.addEventListener('scene-ready', hideLoadingScreen, { once: true });
+setTimeout(hideLoadingScreen, 4000);
+
 // ── Hover: highlight / dim ────────────────────────────────────────────────────
 
 dots.forEach((dot) => {

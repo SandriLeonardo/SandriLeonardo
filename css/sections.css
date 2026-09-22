@@ -194,7 +194,7 @@
   padding: 20px;
   background: rgba(200, 223, 240, 0.3);
   border-radius: 12px;
-  max-width: 500px;
+  max-width: 640px;
 }
 
 .fact-item {
@@ -204,8 +204,8 @@
 }
 
 .fact-label {
-  width: 90px;
-  min-width: 90px;
+  width: 110px;
+  min-width: 110px;
   font-weight: 600;
   color: var(--accent);
 }
@@ -376,6 +376,12 @@
   content: '→ ';
   color: var(--accent);
   font-weight: 700;
+}
+
+.modal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .modal-repo {
