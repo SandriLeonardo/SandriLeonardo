@@ -5,7 +5,6 @@ let initialised = false;
 const DOCS = [
   { id: 'cv-robotics', label: 'CV — Robotics',        src: 'assets/cv-robotics.pdf' },
   { id: 'cv-graphics', label: 'CV — Graphics',         src: 'assets/cv-graphics.pdf' },
-  { id: 'rec-nardi',   label: 'Recommendation — Nardi', src: 'assets/recommendation_nardi.pdf' },
 ];
 
 export function initResume() {
